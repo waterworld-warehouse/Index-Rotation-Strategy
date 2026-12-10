@@ -267,16 +267,23 @@ async function main() {
     process.exit(1);
   }
 
-  // 落盘数据底板
-  fs.writeFileSync(
-    DATA_FILE,
-    JSON.stringify({ cyb, hl, fetched_at: new Date().toISOString(), cyb_source: cybSrc, hl_source: hlSrc })
-  );
+  // 落盘数据底板：只在行情真正变化时才写，避免每天仅因时间戳不同就产生一个提交
+  const payload = JSON.stringify({ cyb, hl });
+  const prev = fs.existsSync(DATA_FILE) ? fs.readFileSync(DATA_FILE, "utf8") : "";
+  if (payload !== prev) {
+    fs.writeFileSync(DATA_FILE, payload);
+    console.log("data.json 已更新");
+  } else {
+    console.log("data.json 无变化（没有新的交易日），不产生提交");
+  }
 
   // 输出静态站点
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), renderHtml(cyb, hl));
-  fs.writeFileSync(path.join(OUT_DIR, "data.json"), JSON.stringify({ cyb, hl }));
+  fs.writeFileSync(
+    path.join(OUT_DIR, "data.json"),
+    JSON.stringify({ cyb, hl, fetched_at: new Date().toISOString(), cyb_source: cybSrc, hl_source: hlSrc })
+  );
   fs.writeFileSync(path.join(OUT_DIR, ".nojekyll"), "");
 
   const x = cyb.c.at(-1) / hl.c.at(-1);
