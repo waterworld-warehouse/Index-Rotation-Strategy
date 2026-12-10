@@ -1,0 +1,13 @@
+{
+  "name": "growth-dividend-rotation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "创业板指 399006 × 中证红利低波 H30269 相对强弱轮动看板（GitHub Pages 静态版）",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

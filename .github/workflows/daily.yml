@@ -1,0 +1,57 @@
+name: 每日更新轮动数据并发布
+
+# 触发时间：UTC 08:05 = 北京时间 16:05（A股 15:00 收盘后）
+# 周一至周五跑，周末不跑（节假日跑了也不会变，脚本会自动跳过没有新数据的日期）
+on:
+  schedule:
+    - cron: "5 8 * * 1-5"
+  workflow_dispatch: {}   # 也可以在 Actions 页面手动点一下立即跑
+
+permissions:
+  contents: write   # 提交 data.json
+  pages: write      # 发布到 GitHub Pages
+  id-token: write   # Pages 部署需要
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 抓数并生成静态页面
+        run: node build.mjs
+
+      - name: 提交数据快照
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --staged --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "data: $(TZ=Asia/Shanghai date +%F) 收盘数据"
+            git push
+          fi
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 打包站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 发布
+        id: deployment
+        uses: actions/deploy-pages@v4
+        # 输出线上地址：${{ steps.deployment.outputs.page_url }}

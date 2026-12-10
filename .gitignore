@@ -1,0 +1,8 @@
+# 构建产物（由 GitHub Actions 生成并发布，不进仓库）
+_site/
+index.html
+
+# 本地杂项
+node_modules/
+.DS_Store
+Thumbs.db

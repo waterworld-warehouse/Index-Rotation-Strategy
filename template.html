@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<title>创业板 × 红利低波 · 轮动信号看板</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff;
+    --ink:#151a24; --ink2:#5a6479; --ink3:#98a1b3;
+    --line:#edf0f7; --line2:#f5f7fb; --soft:#f8f9fc;
+    --violet:#4d5cf6; --violet2:#7b6ef6;
+    --coral:#e8632f; --teal:#0e8f7d;
+    --up:#d93b3b; --down:#0f9d58;
+    --shadow:0 4px 20px rgba(24,42,96,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:13.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:1160px;margin:0 auto;padding:26px 22px 52px}
+
+  /* ---------- 顶部 ---------- */
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:20px;font-weight:650;margin:0 0 4px;letter-spacing:-.2px}
+  .sub{font-size:12.5px;color:var(--ink3);margin:0}
+  .sub b{color:var(--ink2);font-weight:600}
+  .ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 12px;border-radius:99px;
+    background:#fff;color:var(--ink2);border:1px solid var(--line);box-shadow:0 1px 3px rgba(24,42,96,.04);white-space:nowrap}
+  .badge.live{color:#0d7a3c;border-color:rgba(18,161,80,.22);background:rgba(18,161,80,.06)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ink3);flex:none}
+  .badge.live .dot{background:#12a150;box-shadow:0 0 0 3px rgba(18,161,80,.14)}
+
+  /* ---------- 通用卡片 ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+
+  /* ---------- Hero ---------- */
+  .hero{display:flex;gap:0;padding:10px;margin-bottom:14px;overflow:hidden}
+  .hero-main{width:318px;flex:none;border-radius:11px;padding:20px 22px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#4a5cf5 0%,#6d68f5 55%,#8a6bf0 100%);
+    transition:background .4s ease}
+  .hero-main.g-cyb{background:linear-gradient(135deg,#e05f2b 0%,#ea7a3c 55%,#f0954c 100%)}
+  .hero-main.g-hl{background:linear-gradient(135deg,#0b8474 0%,#12a48f 55%,#2cbfa4 100%)}
+  .hero-main::after{content:"";position:absolute;right:-44px;top:-46px;width:172px;height:172px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero-main::before{content:"";position:absolute;right:26px;bottom:-62px;width:146px;height:146px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .hlbl{font-size:11.5px;letter-spacing:.6px;opacity:.9;display:flex;align-items:center;gap:6px;position:relative;z-index:1}
+  .hbig{font-size:25px;font-weight:700;letter-spacing:-.2px;margin-top:9px;line-height:1.25;position:relative;z-index:1}
+  .hbig span.code{display:inline-block;font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);vertical-align:2px;margin-left:6px;letter-spacing:.3px}
+  .hdesc{font-size:11.5px;opacity:.92;margin-top:8px;line-height:1.65;position:relative;z-index:1;min-height:38px}
+  .hmini{display:flex;border-top:1px solid rgba(255,255,255,.25);margin-top:14px;padding-top:12px;position:relative;z-index:1}
+  .hmini div{flex:1;font-size:10.5px;opacity:.86}
+  .hmini div+div{padding-left:12px;border-left:1px solid rgba(255,255,255,.18)}
+  .hmini b{display:block;font-size:13.5px;font-weight:600;margin-top:3px;opacity:1;letter-spacing:0}
+  .hfoot{font-size:10.5px;opacity:.84;margin-top:9px;position:relative;z-index:1;letter-spacing:.1px}
+
+  .hero-side{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,1fr)}
+  .hcol{padding:14px 16px;min-width:0;position:relative}
+  .hcol+.hcol{border-left:1px solid var(--line)}
+  .hcol .k{font-size:11.5px;color:var(--ink3);display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .hcol .k em{font-style:normal;font-size:10px;color:#b8bfcd;letter-spacing:.3px}
+  .hcol .v{font-size:22px;font-weight:680;letter-spacing:-.4px;margin-top:4px;line-height:1.2}
+  .hcol .d{font-size:11.5px;color:var(--ink2);margin-top:3px}
+  .hcol .spark{width:100%;height:30px;display:block;margin-top:7px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .ccc{color:var(--coral)} .ttt{color:var(--teal)}
+
+  /* ---------- 位置条 ---------- */
+  .bar{padding:16px 20px 34px;margin-bottom:14px}
+  .bar-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:var(--ink2);margin-bottom:26px;flex-wrap:wrap}
+  .bar-head .t{font-weight:600;color:var(--ink);font-size:13px}
+  .bar-head .t span{font-weight:400;color:var(--ink3);font-size:11.5px;margin-left:6px}
+  .pill{font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink2);border:1px solid var(--line)}
+  .track{position:relative;height:9px;border-radius:6px;background:#f1f3f9}
+  .mark{position:absolute;top:-5px;width:1px;height:19px;background:#c3cad8;border-radius:2px}
+  .mark span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink3);white-space:nowrap}
+  .pin{position:absolute;top:-8px;width:11px;height:25px;border-radius:4px;background:#fff;
+    border:2.5px solid var(--violet);box-shadow:0 2px 8px rgba(77,92,246,.28);transform:translateX(-50%);transition:left .5s cubic-bezier(.4,0,.2,1)}
+  .pin em{position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;
+    font-style:normal;color:var(--ink);white-space:nowrap;background:#fff;padding:0 4px}
+
+  /* ---------- 图表面板 ---------- */
+  .panel{padding:16px 18px 12px;margin-bottom:14px}
+  .phead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .phead h2{font-size:14px;margin:0 0 3px;font-weight:650;letter-spacing:.1px}
+  .phead .hint{font-size:11.5px;color:var(--ink3);margin:0}
+  .tabs{display:flex;gap:5px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .tabs button{background:transparent;border:0;color:var(--ink3);font-size:12px;padding:5px 11px;border-radius:8px;
+    cursor:pointer;transition:.15s;font-family:inherit}
+  .tabs button:hover{color:var(--ink2)}
+  .tabs button.on{background:#fff;color:var(--violet);font-weight:600;box-shadow:0 1px 4px rgba(24,42,96,.10)}
+  .legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink2);align-items:center;padding-top:5px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .legend i{width:14px;height:3px;border-radius:2px;display:inline-block;background:var(--c)}
+  .legend i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)}
+  .chart-wrap{position:relative}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:9px 11px;font-size:11.5px;line-height:1.7;color:var(--ink);white-space:nowrap;display:none;z-index:5;
+    box-shadow:0 10px 26px rgba(24,42,96,.12)}
+  .tip b{font-weight:650}
+
+  /* ---------- 表格 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:right;padding:10px 10px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--ink3);font-weight:500;font-size:11px;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  tbody tr.hi{background:linear-gradient(90deg,rgba(77,92,246,.055),rgba(77,92,246,0))}
+
+  /* ---------- 切换记录 ---------- */
+  .sw{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:0 30px}
+  .sw .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:12.5px}
+  .sw .row .dt{color:var(--ink2)}
+  .sw .row .to{font-weight:600}
+  .sw .row .xx{color:var(--ink3);font-size:11.5px}
+  .sw .row:nth-child(4n),.sw .row:last-child{border-bottom:none}
+
+  footer{margin-top:20px;color:var(--ink3);font-size:11.5px;line-height:1.85}
+  footer b{color:var(--ink2);font-weight:600}
+
+  .tw{overflow-x:auto}
+  @media(max-width:900px){
+    body{overflow-x:hidden}
+    .wrap{padding:20px 14px 40px}
+    .hero{flex-direction:column}
+    .hero-main{width:auto}
+    .hero-side{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:10px;padding-top:2px}
+    .hcol{padding:12px 14px}
+    .hcol:nth-child(odd){border-left:0}
+    .hcol:nth-child(3),.hcol:nth-child(4){border-top:1px solid var(--line)}
+    .hcol .v{font-size:19px}
+    .sw{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}
+    .sw .row:nth-child(4n){border-bottom:1px solid var(--line2)}
+    .sw .row:last-child{border-bottom:none}
+    table{min-width:520px}
+    .phead .tabs{margin-top:2px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>创业板 × 红利低波 · 相对强弱轮动</h1>
+      <p class="sub">创业板指 <b>399006</b> ／ 中证红利低波 <b>H30269</b> ｜ 比值 <b>x = 创业板 ÷ 红利低波</b> ｜ 下轨 <b>0.19</b> · 上轨 <b>0.34</b></p>
+    </div>
+    <div class="ctrl">
+      <span class="badge live"><i class="dot"></i>数据截止 <b id="latest">__LATEST__</b></span>
+      <span class="badge">页面生成 <b id="buildAt">__BUILD_AT__</b></span>
+    </div>
+  </header>
+
+  <div class="card hero">
+    <div class="hero-main" id="heroMain">
+      <div class="hlbl">今 日 信 号</div>
+      <div class="hbig" id="sigmain">加载中…</div>
+      <div class="hdesc" id="sigdesc"></div>
+      <div class="hmini">
+        <div>规则仓位<b id="posMini">—</b></div>
+        <div>已持有<b id="daysMini">—</b></div>
+      </div>
+      <div class="hfoot" id="posFoot"></div>
+    </div>
+    <div class="hero-side">
+      <div class="hcol">
+        <div class="k"><span>创业板指</span><em>399006</em></div>
+        <div class="v num" id="cyb-px">—</div>
+        <div class="d num" id="cyb-chg">—</div>
+        <svg class="spark" id="spark1" viewBox="0 0 120 30" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="hcol">
+        <div class="k"><span>红利低波</span><em>H30269</em></div>
+        <div class="v num" id="hl-px">—</div>
+        <div class="d num" id="hl-chg">—</div>
+        <svg class="spark" id="spark2" viewBox="0 0 120 30" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="hcol">
+        <div class="k"><span>比值 x</span><em>创业板/红利</em></div>
+        <div class="v num" id="ratio">—</div>
+        <div class="d num" id="ratio-pct">—</div>
+        <svg class="spark" id="spark3" viewBox="0 0 120 30" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="hcol">
+        <div class="k"><span>区间位置</span><em>0.12 ~ 0.44</em></div>
+        <div class="v num" id="pctpos">—</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.6" id="distnote"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card bar">
+    <div class="bar-head">
+      <div class="t">信号区间位置<span>左：创业板相对便宜 ／ 右：红利相对便宜</span></div>
+      <div class="pill" id="bar-note">—</div>
+    </div>
+    <div class="track" id="track">
+      <div class="pin" id="pin"><em id="pinlab"></em></div>
+    </div>
+  </div>
+
+  <div class="card panel">
+    <div class="phead">
+      <div>
+        <h2>比值 x 走势</h2>
+        <p class="hint">跌破 0.19 → 全仓创业板ETF（159915） ｜ 升破 0.34 → 全仓红利低波ETF（512890） ｜ 区间内维持原仓位</p>
+      </div>
+      <div class="tabs" id="tabs1">
+        <button data-r="250">1年</button>
+        <button data-r="750">3年</button>
+        <button data-r="1250">5年</button>
+        <button data-r="0" class="on">全部</button>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart1" viewBox="0 0 960 320"></svg>
+      <div class="tip" id="tip1"></div>
+    </div>
+  </div>
+
+  <div class="card panel">
+    <div class="phead">
+      <div>
+        <h2>规则回测 · 净值对比</h2>
+        <p class="hint" id="bt-hint">按“收盘出信号、次日执行”计算，起点净值归一为 1.00</p>
+      </div>
+      <div class="legend">
+        <span><i style="--c:#4d5cf6"></i>规则轮动</span>
+        <span><i class="dash" style="--c:#e8632f"></i>创业板 159915</span>
+        <span><i class="dash" style="--c:#0e8f7d"></i>红利低波 512890</span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chart2" viewBox="0 0 960 280"></svg>
+      <div class="tip" id="tip2"></div>
+    </div>
+    <div class="tw" style="margin-top:12px">
+      <table>
+        <thead><tr><th>策略</th><th>累计收益</th><th>年化</th><th>最大回撤</th><th>当前净值</th></tr></thead>
+        <tbody id="bt-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card panel">
+    <div class="phead"><div><h2>最近信号切换</h2><p class="hint">历史上每次越过阈值的时间与当时的 x 值</p></div></div>
+    <div class="sw" id="switches"></div>
+  </div>
+
+  <footer>
+    <b>规则：</b>x = 创业板指(399006) 收盘 ÷ 中证红利低波动指数(H30269) 收盘。x &lt; 0.19 全仓创业板ETF（159915）；x &gt; 0.34 全仓红利低波ETF（512890）；介于两者之间维持上一次仓位（初始默认红利低波）。<br>
+    <b>数据：</b>创业板指取自新浪财经/腾讯行情日线，红利低波 H30269 取自中证指数官网官方日线。GitHub Actions 每交易日 <b>16:05</b>（北京时间）自动抓取收盘数据并重新生成本页。<br>
+    <b>回测口径：</b>T 日收盘信号作用于 T+1 日涨跌，不含交易费用与 ETF 跟踪误差，仅作规则参考，不构成投资建议。
+  </footer>
+</div>
+
+<script>
+const DATA = { cyb: __CYB__, hl: __HL__ };
+const TH_LOW = 0.19, TH_HIGH = 0.34;
+const C = { ratio:'#4d5cf6', cyb:'#e8632f', hl:'#0e8f7d', grid:'#eef1f7', axis:'#98a1b3' };
+
+let PTS = [], BT = null, RANGE = 0;   // RANGE=0 表示全部
+
+/* ---------- 数据整理 ---------- */
+function buildSeries(cyb, hl){
+  const m = new Map();
+  for (let i = 0; i < cyb.d.length; i++) m.set(cyb.d[i], cyb.c[i]);
+  const pts = [];
+  for (let i = 0; i < hl.d.length; i++){
+    const d = hl.d[i];
+    if (m.has(d)) pts.push({ d, c: m.get(d), h: hl.c[i], x: m.get(d) / hl.c[i] });
+  }
+  return pts;
+}
+function maxDrawdown(arr){
+  let peak = arr[0], mdd = 0;
+  for (const v of arr){ if (v > peak) peak = v; const dd = v / peak - 1; if (dd < mdd) mdd = dd; }
+  return mdd;
+}
+function backtest(pts){
+  const nav = { rot: [1], c: [1], h: [1] };
+  const switches = [];
+  let pos = 'HL', posSince = pts[0].d;
+  const curve = [];
+  for (let i = 0; i < pts.length; i++){
+    if (i > 0){
+      const rC = pts[i].c / pts[i-1].c - 1, rH = pts[i].h / pts[i-1].h - 1;
+      nav.rot.push(nav.rot[i-1] * (1 + (pos === 'CYB' ? rC : rH)));
+      nav.c.push(nav.c[i-1] * (1 + rC));
+      nav.h.push(nav.h[i-1] * (1 + rH));
+    }
+    const x = pts[i].x;
+    if (x < TH_LOW && pos !== 'CYB'){ pos = 'CYB'; posSince = pts[i].d; switches.push({ d: pts[i].d, to: 'CYB', x }); }
+    else if (x > TH_HIGH && pos !== 'HL'){ pos = 'HL'; posSince = pts[i].d; switches.push({ d: pts[i].d, to: 'HL', x }); }
+    curve.push({ d: pts[i].d, r: nav.rot[i], c: nav.c[i], h: nav.h[i] });
+  }
+  return { curve, switches, nav, pos, posSince };
+}
+const yearsBetween = (a, b) => (new Date(b) - new Date(a)) / 86400000 / 365.25;
+
+/* 起止日期 → “7 个月 2 天” */
+function humanSpan(a, b){
+  const d1 = new Date(a + 'T00:00:00'), d2 = new Date(b + 'T00:00:00');
+  let mm = (d2.getFullYear() - d1.getFullYear()) * 12 + (d2.getMonth() - d1.getMonth());
+  const at = m => { const t = new Date(d1); t.setMonth(t.getMonth() + m); return t; };
+  while (mm > 0 && at(mm) > d2) mm--;
+  let dd = Math.round((d2 - at(mm)) / 86400000);
+  const out = [];
+  if (mm > 0) out.push(mm + ' 个月');
+  if (dd > 0 || mm === 0) out.push(dd + ' 天');
+  return out.join(' ');
+}
+const sliceRange = arr => (RANGE > 0 ? arr.slice(-RANGE) : arr);
+
+/* ---------- 迷你走势 ---------- */
+function drawSpark(svg, vals, color){
+  const W = 120, H = 30, n = vals.length;
+  if (n < 2) return;
+  const min = Math.min(...vals), max = Math.max(...vals), span = (max - min) || 1;
+  let d = '';
+  vals.forEach((v, i) => {
+    const x = i / (n - 1) * W;
+    const y = H - 2 - (v - min) / span * (H - 5);
+    d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+  });
+  const id = 'g' + Math.random().toString(36).slice(2, 7);
+  svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${color}" stop-opacity=".20"/>
+      <stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d}L${W},${H}L0,${H}Z" fill="url(#${id})"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/>`;
+}
+
+/* ---------- 主图 ---------- */
+function scaleY(v, min, max, t, h, log){
+  if (log){
+    const lv = Math.log(v), lmin = Math.log(min), lmax = Math.log(max);
+    return t + h - (lv - lmin) / (lmax - lmin) * h;
+  }
+  return t + h - (v - min) / (max - min) * h;
+}
+
+function drawChart(svg, tip, pts, opts){
+  const W = 960, H = opts.height, pad = { l: 56, r: 16, t: 18, b: 28 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const all = [];
+  (opts.series || []).forEach(sr => sr.data.forEach(v => all.push(v)));
+  let min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+  if (opts.includeThresholds){ min = Math.min(min, TH_LOW); max = Math.max(max, TH_HIGH); }
+  if (opts.log){
+    min = Math.max(min * 0.88, 0.01); max = max * 1.12;
+  } else {
+    const sp = (max - min) || 1;
+    min -= sp * 0.10; max += sp * 0.10;
+  }
+
+  const px = i => pad.l + (pts.length === 1 ? pw / 2 : i / (pts.length - 1) * pw);
+  const py = v => scaleY(v, min, max, pad.t, ph, opts.log);
+
+  let s = '';
+  let ticksY = opts.yTicks ? opts.yTicks.filter(v => v >= min && v <= max) : [];
+  if (ticksY.length < 2){
+    ticksY = []; for (let i = 0; i <= 4; i++) ticksY.push(min + (max - min) * i / 4);
+  }
+  ticksY.forEach(v => {
+    const y = py(v);
+    s += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="${C.grid}" stroke-width="1"/>`;
+    s += `<text x="${pad.l - 10}" y="${(y + 3.5).toFixed(1)}" fill="${C.axis}" font-size="10.5" text-anchor="end">${opts.fmtY(v)}</text>`;
+  });
+  const ticks = Math.min(7, pts.length);
+  for (let i = 0; i < ticks; i++){
+    const idx = Math.round(i * (pts.length - 1) / (ticks - 1 || 1));
+    s += `<text x="${px(idx).toFixed(1)}" y="${H - 10}" fill="${C.axis}" font-size="10.5" text-anchor="middle">${pts[idx].d.slice(2, 7)}</text>`;
+  }
+  if (opts.includeThresholds){
+    [[TH_LOW, C.cyb, '0.19 买入创业板', 'start', 15], [TH_HIGH, C.hl, '0.34 切换红利', 'end', -8]].forEach(([v, col, lab, anchor, dy]) => {
+      if (v >= min && v <= max){
+        const y = py(v);
+        s += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4" opacity=".55"/>`;
+        const tx = anchor === 'start' ? pad.l + 8 : W - pad.r - 6;
+        let tw = 0;
+        for (const ch of lab) tw += /[\u4e00-\u9fa5]/.test(ch) ? 10.8 : (ch === ' ' ? 3.4 : 6.0);
+        const bx = anchor === 'start' ? tx - 3 : tx - tw - 3;
+        s += `<rect x="${bx.toFixed(1)}" y="${(y + dy - 10).toFixed(1)}" width="${(tw + 6).toFixed(1)}" height="14" rx="3.5" fill="#fff" opacity=".88"/>`;
+        s += `<text x="${tx}" y="${(y + dy).toFixed(1)}" fill="${col}" font-size="10.5" text-anchor="${anchor}" font-weight="600">${lab}</text>`;
+      }
+    });
+  }
+  (opts.series || []).forEach(sr => {
+    let d = '';
+    sr.data.forEach((v, i) => { d += (i ? 'L' : 'M') + px(i).toFixed(1) + ',' + py(v).toFixed(1); });
+    s += `<path d="${d}" fill="none" stroke="${sr.color}" stroke-width="${sr.w || 1.8}" stroke-linejoin="round" stroke-linecap="round" ${sr.dash ? 'stroke-dasharray="4 4" opacity=".9"' : ''}/>`;
+  });
+  const lastIdx = opts.series[0].data.length - 1;
+  s += `<circle cx="${px(lastIdx).toFixed(1)}" cy="${py(opts.series[0].data[lastIdx]).toFixed(1)}" r="3.8"
+        fill="${opts.series[0].color}" stroke="#fff" stroke-width="2"/>`;
+  s += `<g id="hover" style="display:none"><line y1="${pad.t}" y2="${pad.t + ph}" stroke="#b9c2d4" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle r="4.5" fill="#fff" stroke="${opts.series[0].color}" stroke-width="2"/></g>`;
+  s += `<rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = s;
+
+  const hover = svg.querySelector('#hover'), hit = svg.querySelector('#hit');
+  hit.addEventListener('mousemove', e => {
+    const r = svg.getBoundingClientRect();
+    const vx = (e.clientX - r.left) / r.width * W;
+    let idx = Math.round((vx - pad.l) / pw * (pts.length - 1));
+    idx = Math.max(0, Math.min(pts.length - 1, idx));
+    const x = px(idx), y = py(opts.series[0].data[idx]);
+    hover.style.display = '';
+    hover.querySelector('line').setAttribute('x1', x);
+    hover.querySelector('line').setAttribute('x2', x);
+    const c = hover.querySelector('circle'); c.setAttribute('cx', x); c.setAttribute('cy', y);
+    tip.style.display = 'block';
+    tip.innerHTML = opts.tipHtml(pts[idx]);
+    const rx = x / W * r.width;
+    tip.style.left = Math.min(Math.max(rx + 14, 6), r.width - tip.offsetWidth - 6) + 'px';
+    tip.style.top = '20px';
+  });
+  hit.addEventListener('mouseleave', () => { hover.style.display = 'none'; tip.style.display = 'none'; });
+}
+
+/* ---------- 渲染 ---------- */
+function render(){
+  const pts = PTS, n = pts.length;
+  const last = pts[n - 1], prev = pts[n - 2] || last;
+
+  document.getElementById('latest').textContent = last.d;
+  document.getElementById('cyb-px').textContent = last.c.toFixed(2);
+  document.getElementById('hl-px').textContent = last.h.toFixed(2);
+  document.getElementById('ratio').textContent = last.x.toFixed(4);
+
+  const setChg = (id, v) => {
+    const el = document.getElementById(id);
+    el.textContent = (v >= 0 ? '▲ +' : '▼ ') + (v * 100).toFixed(2) + '%';
+    el.className = 'd num ' + (v >= 0 ? 'up' : 'down');
+  };
+  setChg('cyb-chg', last.c / prev.c - 1);
+  setChg('hl-chg', last.h / prev.h - 1);
+
+  const below = pts.filter(p => p.x < last.x).length;
+  document.getElementById('ratio-pct').textContent = '历史分位 ' + (below / n * 100).toFixed(1) + '%';
+  document.getElementById('ratio-pct').className = 'd num';
+
+  // 迷你走势（近 250 点）
+  const tail = pts.slice(-250);
+  drawSpark(document.getElementById('spark1'), tail.map(p => p.c), C.cyb);
+  drawSpark(document.getElementById('spark2'), tail.map(p => p.h), C.hl);
+  drawSpark(document.getElementById('spark3'), tail.map(p => p.x), C.ratio);
+
+  // 信号
+  const hero = document.getElementById('heroMain');
+  const main = document.getElementById('sigmain'), desc = document.getElementById('sigdesc');
+  const dLow = (TH_LOW / last.x - 1) * 100, dHigh = (TH_HIGH / last.x - 1) * 100;
+  hero.className = 'hero-main';
+  if (last.x < TH_LOW){
+    hero.classList.add('g-cyb');
+    main.innerHTML = '全仓创业板ETF <span class="code">159915</span>';
+    desc.innerHTML = `x 已跌破 0.19 下轨，当前 <b>${last.x.toFixed(4)}</b>，按规则切换到创业板。`;
+  } else if (last.x > TH_HIGH){
+    hero.classList.add('g-hl');
+    main.innerHTML = '全仓红利低波 <span class="code">512890</span>';
+    desc.innerHTML = `x 已升破 0.34 上轨，当前 <b>${last.x.toFixed(4)}</b>，按规则切换到红利低波。`;
+  } else {
+    main.innerHTML = '维持原仓位 <span class="code">区间内不动作</span>';
+    desc.innerHTML = `x = <b>${last.x.toFixed(4)}</b> · 位于中性区间 0.19~0.34`;
+  }
+
+  // 仓位
+  const posName = BT.pos === 'CYB' ? '创业板 159915' : '红利低波 512890';
+  document.getElementById('posMini').textContent = posName;
+  document.getElementById('daysMini').textContent = humanSpan(BT.posSince, last.d);
+  const td = pts.filter(p => p.d >= BT.posSince).length - 1;
+  document.getElementById('posFoot').textContent = `自 ${BT.posSince} 起 · 共 ${td} 个交易日`;
+
+  // 区间位置
+  const lo = 0.12, hi = 0.44;
+  const p1 = (TH_LOW - lo) / (hi - lo) * 100, p2 = (TH_HIGH - lo) / (hi - lo) * 100;
+  const pct = Math.min(100, Math.max(0, (last.x - lo) / (hi - lo) * 100));
+  document.getElementById('pctpos').textContent = pct.toFixed(0) + '%';
+  const dn = document.getElementById('distnote');
+  if (last.x < TH_LOW){
+    dn.innerHTML = '已在<b style="color:' + C.cyb + '">创业板</b>区间，回到 0.19 上方需涨 ' + Math.abs(dLow).toFixed(1) + '%';
+  } else if (last.x > TH_HIGH){
+    dn.innerHTML = '已在<b style="color:' + C.hl + '">红利</b>区间，回到 0.34 下方需跌 ' + Math.abs(dHigh).toFixed(1) + '%';
+  } else {
+    dn.innerHTML = '跌破 <b>0.19</b> 需跌 ' + Math.abs(dLow).toFixed(1) + '%<br>升破 <b>0.34</b> 需涨 ' + Math.abs(dHigh).toFixed(1) + '%';
+  }
+
+  const pin = document.getElementById('pin');
+  pin.style.left = pct + '%';
+  document.getElementById('pinlab').textContent = last.x.toFixed(4);
+  pin.style.borderColor = last.x < TH_LOW ? C.cyb : (last.x > TH_HIGH ? C.hl : C.ratio);
+  document.getElementById('pinlab').style.color = last.x < TH_LOW ? C.cyb : (last.x > TH_HIGH ? C.hl : '#151a24');
+
+  const track = document.getElementById('track');
+  track.style.background =
+    `linear-gradient(90deg, rgba(232,99,47,.30) 0%, rgba(232,99,47,.10) ${p1}%, #f1f3f9 ${p1}%, #f1f3f9 ${p2}%, rgba(14,143,125,.10) ${p2}%, rgba(14,143,125,.30) 100%)`;
+  track.querySelectorAll('.mark').forEach(m => m.remove());
+  [[TH_LOW, '0.19 买创业板'], [TH_HIGH, '0.34 切红利']].forEach(([v, lab]) => {
+    const d = document.createElement('div');
+    d.className = 'mark';
+    d.style.left = ((v - lo) / (hi - lo) * 100) + '%';
+    d.innerHTML = '<span>' + lab + '</span>';
+    track.appendChild(d);
+  });
+  document.getElementById('bar-note').textContent =
+    last.x < TH_LOW ? '已进入创业板区间' : (last.x > TH_HIGH ? '已进入红利区间' : '中性区间 · 不动作');
+
+  // 图 1：比值
+  const sub1 = sliceRange(pts);
+  drawChart(document.getElementById('chart1'), document.getElementById('tip1'), sub1, {
+    height: 320, includeThresholds: true,
+    yTicks: [0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45],
+    fmtY: v => v.toFixed(2),
+    series: [{ data: sub1.map(p => p.x), color: C.ratio, w: 1.9 }],
+    tipHtml: p => `<b>${p.d}</b><br>x = <b style="color:${C.ratio}">${p.x.toFixed(4)}</b><br>
+      创业板 ${p.c.toFixed(2)} ／ 红利 ${p.h.toFixed(2)}`
+  });
+
+  // 图 2：净值
+  const sub2 = sliceRange(BT.curve);
+  drawChart(document.getElementById('chart2'), document.getElementById('tip2'), sub2, {
+    height: 280, includeThresholds: false, log: true,
+    yTicks: [1, 1.5, 2, 3, 5, 10, 20],
+    fmtY: v => (v >= 10 ? v.toFixed(0) : v.toFixed(1)),
+    series: [
+      { data: sub2.map(p => p.r), color: C.ratio, w: 2.2 },
+      { data: sub2.map(p => p.c), color: C.cyb, w: 1.3, dash: true },
+      { data: sub2.map(p => p.h), color: C.hl, w: 1.3, dash: true }
+    ],
+    tipHtml: p => `<b>${p.d}</b><br>轮动净值 <b style="color:${C.ratio}">${p.r.toFixed(2)}</b><br>
+      创业板 ${p.c.toFixed(2)} ／ 红利 ${p.h.toFixed(2)}`
+  });
+
+  // 回测表
+  const yrs = yearsBetween(pts[0].d, last.d);
+  const stat = arr => ({
+    tot: arr[arr.length - 1] - 1,
+    cagr: Math.pow(arr[arr.length - 1], 1 / yrs) - 1,
+    mdd: maxDrawdown(arr)
+  });
+  const rows = [
+    ['规则轮动（本策略）', stat(BT.nav.rot), BT.nav.rot.at(-1)],
+    ['一直持有创业板 159915', stat(BT.nav.c), BT.nav.c.at(-1)],
+    ['一直持有红利低波 512890', stat(BT.nav.h), BT.nav.h.at(-1)]
+  ];
+  document.getElementById('bt-body').innerHTML = rows.map(([name, s, nv], i) => `
+    <tr${i === 0 ? ' class="hi"' : ''}>
+      <td${i === 0 ? ' style="font-weight:650"' : ''}>${name}</td>
+      <td class="num ${s.tot >= 0 ? 'up' : 'down'}">${(s.tot * 100).toFixed(1)}%</td>
+      <td class="num ${s.cagr >= 0 ? 'up' : 'down'}">${(s.cagr * 100).toFixed(2)}%</td>
+      <td class="num down">${(s.mdd * 100).toFixed(1)}%</td>
+      <td class="num"${i === 0 ? ' style="font-weight:650"' : ''}>${nv.toFixed(2)}</td>
+    </tr>`).join('');
+  document.getElementById('bt-hint').textContent =
+    `按“收盘出信号、次日执行”计算 ｜ 统计区间 ${pts[0].d} ~ ${last.d}（${yrs.toFixed(1)} 年）｜ 不含费用`;
+
+  // 切换记录
+  const sw = BT.switches.slice(-8).reverse();
+  document.getElementById('switches').innerHTML = sw.length ? sw.map(s => `
+    <div class="row">
+      <span class="dt num">${s.d}</span>
+      <span class="to" style="color:${s.to === 'CYB' ? C.cyb : C.hl}">${s.to === 'CYB' ? '→ 创业板 159915' : '→ 红利低波 512890'}</span>
+      <span class="xx num">x=${s.x.toFixed(4)}</span>
+    </div>`).join('') : '<div class="row"><span>暂无切换</span></div>';
+}
+
+/* ---------- 交互 ---------- */
+document.getElementById('tabs1').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  RANGE = parseInt(b.dataset.r, 10) || 0;
+  document.querySelectorAll('#tabs1 button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+
+/* ---------- 启动 ---------- */
+PTS = buildSeries(DATA.cyb, DATA.hl);
+BT = backtest(PTS);
+render();
+</script>
+</body>
+</html>
