@@ -377,6 +377,8 @@ function drawChart(svg, tip, pts, opts){
     const idx = Math.round(i * (pts.length - 1) / (ticks - 1 || 1));
     s += `<text x="${px(idx).toFixed(1)}" y="${H - 10}" fill="${C.axis}" font-size="10.5" text-anchor="middle">${pts[idx].d.slice(2, 7)}</text>`;
   }
+  // 阈值虚线画在曲线下面（网格性质），标签留到最后画，避免被曲线盖住
+  let thr = '';
   if (opts.includeThresholds){
     [[TH_LOW, C.cyb, '0.19 买入创业板', 'start', 15], [TH_HIGH, C.hl, '0.34 切换红利', 'end', -8]].forEach(([v, col, lab, anchor, dy]) => {
       if (v >= min && v <= max){
@@ -386,8 +388,8 @@ function drawChart(svg, tip, pts, opts){
         let tw = 0;
         for (const ch of lab) tw += /[\u4e00-\u9fa5]/.test(ch) ? 10.8 : (ch === ' ' ? 3.4 : 6.0);
         const bx = anchor === 'start' ? tx - 3 : tx - tw - 3;
-        s += `<rect x="${bx.toFixed(1)}" y="${(y + dy - 10).toFixed(1)}" width="${(tw + 6).toFixed(1)}" height="14" rx="3.5" fill="#fff" opacity=".88"/>`;
-        s += `<text x="${tx}" y="${(y + dy).toFixed(1)}" fill="${col}" font-size="10.5" text-anchor="${anchor}" font-weight="600">${lab}</text>`;
+        thr += `<rect x="${bx.toFixed(1)}" y="${(y + dy - 10).toFixed(1)}" width="${(tw + 6).toFixed(1)}" height="14" rx="3.5" fill="#fff" opacity=".9"/>`;
+        thr += `<text x="${tx}" y="${(y + dy).toFixed(1)}" fill="${col}" font-size="10.5" text-anchor="${anchor}" font-weight="600">${lab}</text>`;
       }
     });
   }
@@ -396,6 +398,7 @@ function drawChart(svg, tip, pts, opts){
     sr.data.forEach((v, i) => { d += (i ? 'L' : 'M') + px(i).toFixed(1) + ',' + py(v).toFixed(1); });
     s += `<path d="${d}" fill="none" stroke="${sr.color}" stroke-width="${sr.w || 1.8}" stroke-linejoin="round" stroke-linecap="round" ${sr.dash ? 'stroke-dasharray="4 4" opacity=".9"' : ''}/>`;
   });
+  s += thr;
   const lastIdx = opts.series[0].data.length - 1;
   s += `<circle cx="${px(lastIdx).toFixed(1)}" cy="${py(opts.series[0].data[lastIdx]).toFixed(1)}" r="3.8"
         fill="${opts.series[0].color}" stroke="#fff" stroke-width="2"/>`;
