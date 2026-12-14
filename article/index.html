@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>石油美元2.0：美元潮汐、科技资本两者共振如何重塑流动性以及信用底座</title>
+<meta name="description" content="美元潮汐一直是理解全球流动性最重要的线索。本文以「石油美元2.0」为分析框架，讨论地缘、原油、金融条件与AI资本开支如何共同重塑流动性与信用底座。">
+<style>
+  :root{
+    --paper:#f7f5f1;
+    --card:#ffffff;
+    --ink:#1a1d21;
+    --ink2:#3c4248;
+    --ink3:#6b737b;
+    --ink4:#9aa2aa;
+    --line:#e6e1d9;
+    --line2:#efeae2;
+    --accent:#8c2f27;
+    --accent2:#b8863b;
+    --blue:#1f4e79;
+    --green:#2f6b52;
+    --serif:"Georgia","Songti SC","Noto Serif SC","Source Han Serif CN","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;line-height:1.9;
+  }
+  /* ---------- 进度条 ---------- */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .08s linear}
+  /* ---------- 布局 ---------- */
+  .shell{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;
+    grid-template-columns:236px minmax(0,1fr);gap:56px;align-items:start}
+  .main{min-width:0;max-width:760px;padding-bottom:80px}
+  /* ---------- 头图 ---------- */
+  header.hero{padding:56px 0 0}
+  .kicker{display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:22px}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--accent);display:block}
+  h1.title{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.42;
+    letter-spacing:-.01em;margin:0 0 26px;font-weight:700;color:#111417}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:13.5px;color:var(--ink3);
+    padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .meta b{color:var(--ink2);font-weight:600}
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:var(--ink4)}
+  .meta .src{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--accent);
+    text-decoration:none;font-weight:600;border-bottom:1px solid rgba(140,47,39,.28);padding-bottom:1px}
+  .meta .src:hover{border-color:var(--accent)}
+  /* ---------- 导语 ---------- */
+  .lede{margin:34px 0 0;font-size:17.5px;line-height:2;color:#2e343a}
+  .lede p{margin:0 0 18px}
+  .lede p:first-child::first-letter{
+    font-family:var(--serif);font-size:2.15em;line-height:1;margin-right:2px;
+    color:var(--accent);font-weight:700;vertical-align:-.06em}
+  /* ---------- 提示条 ---------- */
+  .notice{background:#fbf8ef;border:1px solid #eadfc4;border-left:3px solid var(--accent2);
+    border-radius:8px;padding:16px 18px;margin:30px 0 0;font-size:13.5px;line-height:1.85;color:#6b5a3c}
+  .notice b{color:#5a482a}
+  .notice code{font-family:var(--sans);background:#f2e9d4;color:#8a6b2e;
+    padding:1px 5px;border-radius:4px;font-size:12.5px}
+  /* ---------- 框架图 ---------- */
+  .figure{margin:44px 0 10px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:26px 26px 22px;box-shadow:0 1px 3px rgba(26,29,33,.04)}
+  .figure h3{margin:0 0 4px;font-size:14px;letter-spacing:.1em;color:var(--ink3);font-weight:600}
+  .figure .sub{margin:0 0 22px;font-size:12.5px;color:var(--ink4)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pillar{border:1px solid var(--line2);border-radius:10px;padding:16px 16px 14px;background:#fcfbf9;position:relative;overflow:hidden}
+  .pillar::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.5px;background:var(--c)}
+  .pillar .n{font-family:var(--serif);font-size:12px;color:var(--c);font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+  .pillar .t{font-size:14.5px;font-weight:600;margin-bottom:8px;color:#14181c}
+  .pillar .d{font-size:12.5px;line-height:1.75;color:var(--ink3)}
+  .figure .foot{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--ink3);line-height:1.8}
+  /* ---------- 目录 ---------- */
+  nav.toc{position:sticky;top:38px;padding-top:56px;font-size:13px}
+  nav.toc .tt{font-size:11px;letter-spacing:.18em;color:var(--ink4);font-weight:700;margin-bottom:14px}
+  nav.toc a{display:block;color:var(--ink3);text-decoration:none;padding:6px 0 6px 12px;
+    border-left:2px solid var(--line);line-height:1.55;transition:.18s}
+  nav.toc a:hover{color:var(--ink);border-color:var(--ink4)}
+  nav.toc a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+  nav.toc .num{font-family:var(--serif);font-size:11px;opacity:.7;margin-right:5px}
+  /* ---------- 正文 ---------- */
+  article{padding-top:8px}
+  article h2{font-family:var(--serif);font-size:23px;line-height:1.5;margin:64px 0 22px;
+    padding-top:26px;border-top:1px solid var(--line);font-weight:700;color:#111417;scroll-margin-top:24px}
+  article h2 .idx{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.16em;
+    color:var(--accent);font-weight:700;margin-bottom:10px}
+  article p{margin:0 0 18px;font-size:17px;line-height:2;color:#2e343a}
+  article strong{color:#0b0e11;font-weight:600;
+    text-decoration:underline;text-decoration-color:rgba(184,134,59,.45);
+    text-decoration-thickness:2px;text-underline-offset:4.5px;
+    -webkit-text-decoration-skip-ink:none;text-decoration-skip-ink:none}
+  article a.ref{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(31,78,121,.3);font-size:.94em}
+  article a.ref:hover{border-color:var(--blue)}
+  /* 引文 */
+  blockquote{margin:28px 0;padding:20px 24px;background:var(--card);
+    border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    font-family:var(--serif);font-size:16.5px;line-height:1.85;color:#2a2f35;
+    box-shadow:0 1px 2px rgba(26,29,33,.04)}
+  blockquote .src{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--ink4)}
+  /* 链条 */
+  .chain{margin:30px 0;padding:24px 26px 22px;background:#f3f6f8;border:1px solid #dfe6ea;border-radius:12px}
+  .chain .lab{font-size:11.5px;letter-spacing:.16em;color:var(--ink4);font-weight:700;margin-bottom:18px}
+  .flow{list-style:none;margin:0;padding:0;position:relative}
+  .flow::before{content:"";position:absolute;left:9.5px;top:9px;bottom:12px;width:1px;background:#ccd7de}
+  .flow li{position:relative;padding:0 0 15px 36px;font-size:14.5px;color:#2c3a45;line-height:1.65}
+  .flow li:last-child{padding-bottom:0}
+  .flow li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:20px;height:20px;
+    border-radius:50%;background:#fff;border:1px solid #c6d1d9;color:#7b8c98;
+    font-size:11px;display:grid;place-items:center;font-family:var(--sans);line-height:1}
+  .flow li.hot{color:var(--accent);font-weight:600}
+  .flow li.hot::before{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  /* 结语 */
+  .ende{font-family:var(--serif);font-size:18px;line-height:2;color:#1d2126;margin:0 0 20px}
+  .endline{margin:34px 0 0;padding:22px 24px;background:linear-gradient(135deg,#1d2126,#33383e);
+    border-radius:12px;color:#f4f1ec;font-family:var(--serif);font-size:17px;line-height:1.95}
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink4);line-height:1.85}
+  footer a{color:var(--ink3)}
+  #top{position:fixed;right:26px;bottom:26px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink3);
+    cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(26,29,33,.08);
+    opacity:0;pointer-events:none;transition:.25s;font-size:15px;z-index:50}
+  #top.show{opacity:1;pointer-events:auto}
+  #top:hover{color:var(--accent);border-color:var(--accent)}
+  /* 移动端目录 */
+  details.mtoc{display:none;margin:26px 0 0;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:0 16px}
+  details.mtoc summary{cursor:pointer;font-size:13px;color:var(--ink3);padding:13px 0;font-weight:600}
+  details.mtoc a{display:block;color:var(--ink3);text-decoration:none;font-size:13.5px;padding:7px 0;
+    border-top:1px solid var(--line2)}
+  details.mtoc a span{color:var(--accent);font-family:var(--serif);margin-right:6px}
+  /* ---------- 响应式 ---------- */
+  @media(max-width:1080px){
+    .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:0 22px}
+    nav.toc{display:none}
+    details.mtoc{display:block}
+    .main{max-width:none}
+    header.hero{padding-top:40px}
+    .pillars{grid-template-columns:1fr}
+    article p,.lede{font-size:16.5px;line-height:2}
+    .meta .src{margin-left:0;width:100%;margin-top:4px}
+    #top{right:16px;bottom:16px}
+  }
+  @media(max-width:520px){
+    .shell{padding:0 16px}
+    h1.title{font-size:25px}
+    article h2{font-size:20px;margin-top:48px}
+    .figure{padding:20px 18px}
+    .chain{padding:18px}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="shell">
+  <nav class="toc" id="toc">
+    <div class="tt">目 录</div>
+    <a href="#sec0"><span class="num">·</span>导语：为什么两个都在走强</a>
+    <a href="#sec1"><span class="num">一</span>上一轮潮汐为何失效</a>
+    <a href="#sec2"><span class="num">二</span>原油：胜负手</a>
+    <a href="#sec3"><span class="num">三</span>金融JS：潮汐如何形成</a>
+    <a href="#sec4"><span class="num">四</span>科技垄断：AI成为信用锚</a>
+    <a href="#sec5"><span class="num">五</span>我们：体系下的自己的路</a>
+    <a href="#sec6"><span class="num">六</span>争夺信用派生能力</a>
+    <a href="#sec7"><span class="num">七</span>保障产业资本循环</a>
+    <a href="#sec8"><span class="num">终</span>结语</a>
+  </nav>
+
+  <div class="main">
+    <header class="hero">
+      <div class="kicker">宏观 · 全球流动性</div>
+      <h1 class="title">石油美元2.0：美元潮汐、科技资本两者共振如何重塑流动性以及信用底座</h1>
+      <div class="meta">
+        <span>公众号 <b>不熬夜睡觉冠军</b></span>
+        <i class="dot"></i>
+        <span>作者 <b>散木</b></span>
+        <i class="dot"></i>
+        <span>2026-12-07 07:16</span>
+        <i class="dot"></i>
+        <span>约 12 分钟</span>
+        <a class="src" href="https://mp.weixin.qq.com/s/7NihTGBBcJdBYtkTr1GL6Q" target="_blank" rel="noopener">阅读原文 ↗</a>
+      </div>
+
+      <div class="lede">
+        <p>这篇文章是对这个时代的一点思考，美元潮汐，一直是理解全球流动性最重要的线索。</p>
+        <p>最近有一个很有意思的现象，<strong>美元指数在走强，人民币兑美元汇率也在走强</strong>。</p>
+        <p>如果单纯从外贸的角度来看，人民币升值似乎并不是一件好事。毕竟，在国内需求相对疲软的情况下，外贸仍然是支撑我们经济增长的重要力量。</p>
+        <p>那么，为什么我们还要重视<strong>人民币资产的吸引力</strong>？</p>
+        <p>要回答这个问题，恐怕不能只盯着外贸，而是要把视角放到全球，看看当下的钱从哪里来，又流向了哪里。</p>
+        <p>这就不得不提到美国正在尝试构建的一套新体系——<strong>石油美元2.0</strong>（注：文中"石油美元2.0"是本文搭建的分析框架概念，并非美国官方公布的国家战略）。</p>
+      </div>
+
+      <div class="notice">
+        <b>阅读提示：</b>因公众号发布限制，原文部分词语以缩写或替代形式出现，本页保留原貌并在此对照说明 ——
+        <code>金融JS</code> 指「金融紧缩」、<code>产业ZB</code> 指「产业资本」、<code>ZC资金</code> 指「政策资金」。
+        文中的推演均为作者个人研究框架，不构成任何投资建议。
+      </div>
+
+      <details class="mtoc">
+        <summary>展开目录 · 共 8 节</summary>
+        <a href="#sec1"><span>一</span>上一轮美元潮汐，为什么没有达到预期效果？</a>
+        <a href="#sec2"><span>二</span>原油：新一轮美元潮汐的胜负手</a>
+        <a href="#sec3"><span>三</span>金融JS：新的美元潮汐如何形成？</a>
+        <a href="#sec4"><span>四</span>科技垄断：为什么AI成为新的信用锚？</a>
+        <a href="#sec5"><span>五</span>我们：在美元体系下走出自己的路</a>
+        <a href="#sec6"><span>六</span>从抵御美元潮汐，到争夺未来的信用派生能力</a>
+        <a href="#sec7"><span>七</span>保障产业ZB循环，吸引增量资金</a>
+        <a href="#sec8"><span>终</span>最后的结语</a>
+      </details>
+
+      <div class="figure">
+        <h3>全文框架 · 一图速览</h3>
+        <p class="sub">编辑整理，据原文第三节末尾的归纳——石油美元2.0 的三个层面</p>
+        <div class="pillars">
+          <div class="pillar" style="--c:#8c2f27">
+            <div class="n">层 面 一</div>
+            <div class="t">地缘 → 原油</div>
+            <div class="d">冲突演化改变石油贸易流向，重塑美国在能源产业中的利益分配；油价进而影响通胀预期与货币政策空间。</div>
+          </div>
+          <div class="pillar" style="--c:#1f4e79">
+            <div class="n">层 面 二</div>
+            <div class="t">金融 → 资金流向</div>
+            <div class="d">加息与全球金融条件同步收紧，通过资产池之间的风险收益比较，引导资本回流美元体系。</div>
+          </div>
+          <div class="pillar" style="--c:#2f6b52">
+            <div class="n">层 面 三</div>
+            <div class="t">科技 → 信用承接</div>
+            <div class="d">AI 的超级资本开支周期提供庞大的融资需求，科技债成为新的资金吸收器与信用扩张基础。</div>
+          </div>
+        </div>
+        <p class="foot">
+          <b>长期节奏：</b>先弱美元 → 再强美元 → 最后重新放水。<br>
+          原油影响通胀与货币政策空间，金融影响全球资金流向，科技提供新的资金承接能力与信用扩张基础。
+        </p>
+      </div>
+    </header>
+
+    <article>
+
+      <h2 id="sec1"><span class="idx">第 一 节</span>上一轮美元潮汐，为什么没有达到预期效果？</h2>
+
+      <p>在《股价波动的本质》系列中，已经讨论过<strong>传统石油美元体系以及美元潮汐</strong>的运行机制。</p>
+
+      <p>历史上，美国依托海上军事投射能力深度介入全球海上贸易格局，借助石油贸易搭建起美元的全球结算需求，再通过美股、美债市场承接来自世界各地的资本。</p>
+
+      <p>而美联储则可以通过货币政策的变化，影响全球资金的流向。</p>
+
+      <p>当美联储放水，美元流动性向全球溢出，其他国家的资产价格和债务规模随之扩张；当美联储开启加息周期，美元融资成本上升，全球流动性开始收缩，部分资本重新回流美国。</p>
+
+      <p>这就是传统的<strong>美元潮汐</strong>。</p>
+
+      <p>但是，上一轮美元潮汐并没有完全按照这套剧本运行。</p>
+
+      <p>在10月26日的《我们正在亲历一个重要的历史节点》中，已经写了，<strong>文中将2024年9月视作一个重要的观察转折点</strong>。</p>
+
+      <p>在这一轮全球货币周期博弈中，我们通过逆周期调节，有效对冲了部分美元潮汐带来的冲击。虽然也付出了不小的经济代价，但美国并没有实现预期中的<strong>全球流动性回收</strong>效果。</p>
+
+      <p>与此同时，大健康期间的大规模放水、不断扩张的美国政府债务，以及持续存在的通胀压力，都在制约美国下一轮货币政策的空间。</p>
+
+      <p>旧的石油美元体系本身也出现了裂缝。</p>
+
+      <p>霍尔木兹海峡局势持续紧张，也让市场开始讨论美国对全球关键能源航道的影响力约束问题；俄乌冲突之后，所谓美元金融体系的<strong>"武器化"</strong>——即美元结算和金融基础设施被用作政策工具——使其他国家开始重新审视美元资产的信用与安全性。</p>
+
+      <p>旧体系依旧在运行，但运行的成本在提高，收益的确定性却在下降。</p>
+
+      <p>恰好在这个时候，<strong>AI时代</strong>到来了。</p>
+
+      <p>美国一方面需要资金承接不断扩张的政府债务，另一方面又需要海量资金支持AI产业发展。</p>
+
+      <p>既然旧的美元潮汐没有达到预期效果，那么如何重新引导全球资金回流，又如何为这些资金找到新的承接方向？</p>
+
+      <p><strong>在这套分析视角下，石油美元2.0的推演逻辑得以成型。</strong></p>
+
+      <h2 id="sec2"><span class="idx">第 二 节</span>原油：新一轮美元潮汐的胜负手</h2>
+
+      <p>石油美元2.0的第一个层面，在本文分析框架下，有一种推演逻辑：若地缘冲突持续演化，有可能改变全球石油贸易流向，间接重塑美国在全球能源产业当中的利益分配格局。</p>
+
+      <p>在此前的文章中，我们讨论过美国能源产业的一个结构性问题——<strong>轻重油错配</strong>。</p>
+
+      <p>页岩油革命让美国拥有了庞大的石油产能，但美国生产的页岩油主要是轻质原油，而相当一部分传统炼油设施却是按照加工重质原油的需求建设的。</p>
+
+      <p>这就解释了为什么委内瑞拉的重油资源，对于美国传统能源资本依旧具有重要意义。</p>
+
+      <p>在本文推演逻辑中，存在一种可能性：借助地缘局势演化改变石油出口流向，将一部分原油资源重新导向美国，或将成为其争夺全球能源产业利益的潜在路径之一。</p>
+
+      <p>但石油的作用远不止于此。</p>
+
+      <p>相比委内瑞拉涉及的实物资源流向，伊朗及霍尔木兹海峡涉及的则是<strong>全球石油供应和价格预期</strong>。</p>
+
+      <p>地缘冲突、谈判斡旋、停火进程、各类制裁及制裁豁免安排，都会改变市场对未来石油供应的判断。</p>
+
+      <p>资本市场交易的是<strong>预期</strong>。</p>
+
+      <p>即使实际石油供应尚未发生明显变化，只要市场预期未来可能出现供应短缺，油价就可能提前上涨。</p>
+
+      <p>反过来，当市场开始交易停战、供应恢复的预期时，油价也可能提前回落。</p>
+
+      <p>而油价的变化，又会进一步传导至运输、化工、制造业等产业，影响整个经济体系的<strong>生产成本和通胀预期</strong>。</p>
+
+      <p>这就涉及当下通胀的一个重要特征。</p>
+
+      <p>如果通胀是因为居民收入提高、消费需求旺盛，导致商品供不应求，那么通过加息压制需求，可以在一定程度上缓解通胀。</p>
+
+      <p>但如果通胀是因为能源和原材料价格上涨，导致整个产业链的生产成本提高呢？</p>
+
+      <p>此时，通胀的重要来源是<strong>成本推动</strong>，而不是单纯的需求过热。</p>
+
+      <p>加息可以压制需求，却不能直接增加一桶原油的供给。</p>
+
+      <p>这就是为什么反复强调，<strong>原油是这套传导逻辑中的胜负手</strong>——这里的"胜负手"，是在本文的分析框架内而言，不构成对油价方向的预测。</p>
+
+      <p>原油不仅是美国重新争夺的实物资源，也是影响通胀预期、货币政策和全球资金成本的重要变量。</p>
+
+      <p>理解了这一点，再来看本文推演中沃什上台后的货币政策，就有意思了。</p>
+
+      <h2 id="sec3"><span class="idx">第 三 节</span>金融JS：新的美元潮汐如何形成？</h2>
+
+      <p>先看美联储的动作：</p>
+
+      <blockquote>
+        2026年9月16日，美联储宣布加息25个基点
+        <span class="src">新华社快讯 · 记者 刘亚南 徐静</span>
+      </blockquote>
+
+      <p>如果单纯从货币政策的角度来看，这是为了抑制通胀、维护货币政策的可信度。</p>
+
+      <p>但如果结合前面讨论的能源价格和全球资金流向来看，加息的影响就不只是美国国内的通胀了。</p>
+
+      <p>对于欧洲、日本等<strong>能源进口依赖程度较高</strong>的经济体而言，原油价格上涨，本身就意味着生产成本的提高。</p>
+
+      <p>如果此时美元进一步走强，本币贬值又可能加重以本币计价的进口成本。</p>
+
+      <p>那么，这些经济体面临什么选择？</p>
+
+      <p>如果维持相对宽松的货币政策，就可能面临汇率、资本外流和输入型通胀的压力。</p>
+
+      <p>如果收紧货币政策，企业和居民的融资成本又会上升，原本已经受到能源成本冲击的经济，将进一步承压。</p>
+
+      <p>而在2026年9月，欧洲央行、美联储和日本央行先后作出加息决定。各国加息有各自的国内经济原因，但<strong>全球金融条件同步收紧</strong>所带来的影响，却是相互关联的。</p>
+
+      <p>同样是加息，为什么不同经济体所面临的结果可能不同？</p>
+
+      <p>因为加息只是改变了资金成本，而真正决定资金流向的，是不同资产池之间的<strong>风险收益比较</strong>。</p>
+
+      <p>美国拥有全球最重要的储备货币、规模庞大的国债市场，以及正在经历<strong>超级资本开支周期</strong>的AI产业。</p>
+
+      <p>当其他经济体的产业回报预期下降，而美元资产仍然能够提供相对有吸引力的收益时，部分全球资本就可能重新配置到美元体系。</p>
+
+      <p>这就是新一轮美元潮汐试图实现的效果。</p>
+
+      <p>在石油美元2.0框架中，整个过程存在一个长期节奏：<strong>先弱美元，再强美元，最后重新放水。</strong></p>
+
+      <p>为什么不是直接走强？</p>
+
+      <p>因为石油美元2.0的形成，需要经历资产重新定价以及货币政策信心重新锚定的过程。</p>
+
+      <p>在这一过程尚未完成之前，过早收紧全球流动性，也可能打断美国自身的产业融资和资产重构。</p>
+
+      <p>而当新的锚定关系逐渐形成之后，强美元和较高的资金成本，就可能成为引导全球资本回流的工具。</p>
+
+      <p>至于什么时候能够重新放水？</p>
+
+      <p>还是要回到原油。</p>
+
+      <p>当原油价格及通胀预期回落，美联储就有可能获得重新宽松的政策空间。</p>
+
+      <p>所以，从地缘政治到原油价格，从通胀预期到加息，再到全球资金重新配置，这些都不是孤立的事件。</p>
+
+      <p>但这里还有一个问题。</p>
+
+      <p>美国即使成功吸引了全球资本，下一轮放水又靠什么来承接？</p>
+
+      <h2 id="sec4"><span class="idx">第 四 节</span>科技垄断：为什么AI成为新的信用锚？</h2>
+
+      <p>这里需要回到我们一直在讨论的一个底层逻辑。</p>
+
+      <p>经济发展的基础是<strong>债务扩张</strong>，债务扩张的基础是有人买单，而有人买单的基础，是美好的叙事。</p>
+
+      <p>为什么要强调叙事？</p>
+
+      <p>因为投资本身就是对<strong>未来收益的定价</strong>。</p>
+
+      <p>无论是银行贷款、企业发债，还是股权融资，资金之所以愿意进入一个产业，都是因为存在获得未来收益的预期。</p>
+
+      <p>而当一个产业能够形成足够庞大的融资需求时，它就有可能成为新一轮<strong>信用派生</strong>的重要基础。</p>
+
+      <p>这也是为什么放水需要<strong>锚定物</strong>。</p>
+
+      <p>如果没有足够体量的现实投资来承接新增流动性，资金就可能大量涌入大宗商品或者其他存量资产，推动价格上涨，却未必能形成相应的新增生产能力。</p>
+
+      <p>在已经存在通胀压力的背景下，再开启一轮大宗商品牛市，经济体系需要承担多大的成本？</p>
+
+      <p>那么，当下还有什么产业，既拥有足够美好的叙事，又具备如此庞大的现实资本开支需求？</p>
+
+      <p>按照我们目前的研究框架，答案就是<strong>AI</strong>。</p>
+
+      <p>从芯片、算力、数据中心、电力基础设施，到模型和应用，AI产业正在形成一个庞大的<strong>资本开支周期</strong>。</p>
+
+      <p>但这些资本开支需要有人买单。</p>
+
+      <p>美国通过技术壁垒和产业生态构建科技护城河，一方面是为了获得技术优势，另一方面也是为了让未来的产业利润更多地集中在自身体系内。</p>
+
+      <p>只有让资本相信未来能够获得足够的收益，才能吸引资本持续为今天的科技投入买单。</p>
+
+      <p>这就涉及此前讨论过的《美债危机？不，是美债到AI债的转移》。</p>
+
+      <p>当美债收益率不断走高，持有长期美债的机构可能面临资产价格下跌和资金配置压力。</p>
+
+      <p>而AI基础设施的长期投资需求，又使科技企业能够发行长期债券，在同期美债收益率的基础上提供一定的<strong>信用利差</strong>。</p>
+
+      <p>对于部分需要长期配置、又存在收益要求的机构而言，<strong>AI债</strong>由此成为新的配置选择。</p>
+
+      <p>在10月3日提出过这样一条传导链：</p>
+
+      <div class="chain">
+        <div class="lab">文 中 推 演 的 资 金 迁 移 链</div>
+        <ol class="flow">
+          <li data-n="1">油价推高通胀</li>
+          <li data-n="2">加息预期升温</li>
+          <li data-n="3">美债收益率上升</li>
+          <li data-n="4">需要长期配置的海外机构重新配置资产</li>
+          <li data-n="5" class="hot">资金转向 AI 债</li>
+          <li data-n="6">为 AI 基础设施建设提供融资</li>
+        </ol>
+      </div>
+
+      <p>按照本文的推演框架，假设这套资金迁移机制成立，则会出现如下情景：<strong>油价推高通胀与加息预期，美债收益率上升，部分海外长期机构重新配置资产，资金转向AI债，为AI基础设施建设提供融资。</strong></p>
+
+      <p>如果这一资金迁移机制成立，那么全球资金回流美元体系，与美元体系内部部分资金从美债转向AI债，完全可以同时发生。</p>
+
+      <p>过去，美国主要依靠政府债务承接全球资本；而在新的体系下，<strong>科技企业也有可能成为庞大的资本吸收器</strong>。</p>
+
+      <p>这并不意味着美债不再重要，也不意味着AI债能够直接替美国政府偿还债务。</p>
+
+      <p>真正值得关注的是，美国能否通过AI带来的生产率增长、产业利润和信用派生能力，支撑未来的经济扩张。</p>
+
+      <p>至此，我们就能理解石油美元2.0的三个层面了：</p>
+
+      <p>地缘冲突演化带来石油贸易流向变化，<strong>科技产业壁垒构筑竞争护城河</strong>，加息与金融条件收紧引导资金回流美元体系。</p>
+
+      <p>石油影响通胀与货币政策空间，金融影响全球资金流向，科技提供新的资金承接能力和信用扩张基础。</p>
+
+      <p>三者共同构成了石油美元2.0的原理框架。</p>
+
+      <p>当然，这套体系仍然处于演进过程中。不同政策是否存在统一的战略设计，以及实际资金能否按照预期流动，都需要进一步验证。</p>
+
+      <h2 id="sec5"><span class="idx">第 五 节</span>我们：在美元体系下走出自己的路</h2>
+
+      <p>讲完美国，我们再来看我们。</p>
+
+      <p>过去几十年，我们实际上是<strong>美元体系和全球化的重要受益者</strong>。</p>
+
+      <p>我们依靠工业化、制造业和商品出口，融入全球贸易体系，积累了庞大的工业产能。</p>
+
+      <p>但融入美元体系，也意味着我们需要承担<strong>美元潮汐所带来的冲击</strong>。</p>
+
+      <p>美国放水时，我们可能需要承接外部溢出的流动性；美国收紧货币政策时，我们又可能面临资本外流和国内流动性收缩的压力。</p>
+
+      <p>所以，我们过去几年的许多动作，其实可以放在同一条逻辑下理解。</p>
+
+      <p>市场分析视角常常从三个维度观察<strong>人民币跨境使用</strong>的推进：</p>
+
+      <p>一是<strong>商品贸易维度</strong>。我们拥有庞大的工业体系和制造能力，其他国家需要我们生产的商品，这就为人民币的国际使用提供了现实的产业基础。</p>
+
+      <p>二是<strong>能源结算维度</strong>。通过推动部分石油贸易使用人民币结算，降低能源贸易对美元结算体系的依赖。</p>
+
+      <p>三是<strong>黄金储备维度</strong>。通过黄金储备以及人民币计价、交易和实物黄金交割等渠道，为人民币资产和跨境贸易结算增加信用支撑与风险缓冲。</p>
+
+      <p>需要明确：这三个维度只是市场观察视角，并非我国官方确立的货币兑换锚定机制，但可以帮助我们理解我国如何在现行美元全球体系下争取更大政策自主空间。</p>
+
+      <p>我们并不需要立刻取代美元体系，而是要在这套体系下走出一条自己的路，<strong>为自身构建风险减震机制与备选缓冲安排</strong>。</p>
+
+      <p>但这里有一个问题。</p>
+
+      <p>这些动作可以帮助我们降低外部美元周期的冲击，却并不能自动解决未来经济增长的问题。</p>
+
+      <p>我们能不能找到属于自己的、能够承接下一轮债务扩张的产业？</p>
+
+      <p>这就需要再次回到AI。</p>
+
+      <h2 id="sec6"><span class="idx">第 六 节</span>从抵御美元潮汐，到争夺未来的信用派生能力</h2>
+
+      <p>对于我们而言，经济发展的底层逻辑并没有改变。</p>
+
+      <p>经济发展需要投资，投资需要融资，而持续的债务扩张，需要有能够支撑未来收益的产业。</p>
+
+      <p>如果没有新的产业承接信用派生，那么即使金融体系拥有大量资金，也未必能够转化为有效投资。</p>
+
+      <p>所以，我们同样需要寻找下一轮放水的<strong>锚定物</strong>。</p>
+
+      <p>在当前的产业格局下，AI具备庞大的现实投资需求、技术革命带来的生产率提升预期，以及广泛的产业应用空间。</p>
+
+      <p>这也是为什么，<strong>中美在AI领域的博弈，既关乎技术、市场与产业利润，从金融视角看，也关乎未来信用派生能力；与此同时，全球产业链依旧存在大量合作与互补空间。</strong></p>
+
+      <p>但AI产业存在一个非常有意思的特征。</p>
+
+      <p>它既是未来能够承接巨额信用扩张的产业，又是当下需要消耗海量资本的产业。</p>
+
+      <p>在未来的产业收益尚未充分兑现之前，我们需要先投入大量资金建设算力、研发技术、扩充产能。</p>
+
+      <p>美国如此，我们同样如此。</p>
+
+      <p>而在新增信用派生尚不足以满足双方巨大的融资需求时，<strong>现有资产池中的资金就变得尤为重要</strong>。</p>
+
+      <p>这也就回到了文章开头的问题。</p>
+
+      <p>为什么美元指数和人民币兑美元汇率可以同时走强？</p>
+
+      <p>美元指数本身并不包含人民币，因此两者同步走强在技术上并不矛盾。</p>
+
+      <p>但从全球资产池的角度来看，这种现象也值得进一步研究。</p>
+
+      <p>美国需要资金承接美债、AI债以及科技产业的资本开支，我们同样需要资金支持产业升级和科技发展。</p>
+
+      <p>在本文假设的资金迁移机制下，如果全球流动性大量回流美元体系，那么即使我们依旧保持强大的外贸能力，<strong>国内产业也可能面临更加紧张的融资环境</strong>。</p>
+
+      <p>所以，人民币汇率的意义已经不能只从出口竞争力的角度来理解。</p>
+
+      <p><strong>保持人民币资产的吸引力，吸引外部资金、留住国内资本，同样关系到未来的产业发展能力。</strong></p>
+
+      <p>而从产业资本循环的角度看，吸引来的资金需要有合适的制度性资金出口来承接。这也解释了为什么<strong>国内资本市场的战略地位如此重要</strong>。</p>
+
+      <h2 id="sec7"><span class="idx">第 七 节</span>保障产业ZB循环，吸引增量资金</h2>
+
+      <p>在《产业ZB的天局》中，我们已经讨论过科技产业的<strong>资本循环机制</strong>。</p>
+
+      <p>国资创投等产业ZB，在风险极高的一级市场，为半导体、AI等高新技术企业提供早期投资。</p>
+
+      <p>这些产业研发周期长、资金需求大、失败风险高，传统银行信贷和普通民间资本未必能够充分承担相应的风险。</p>
+
+      <p>当企业逐渐成熟，通过IPO登陆资本市场时，会发生两件事情。</p>
+
+      <p>第一，企业通过上市募集资金，获得进一步扩张的能力。</p>
+
+      <p>第二，早期进入的产业资本，在原始股权解禁之后，可以通过二级市场减持退出，回笼资金。</p>
+
+      <p>而这部分回笼的资金，又可以重新投入下一批初创科技企业。</p>
+
+      <p>这才是完整的<strong>产业资本循环</strong>。</p>
+
+      <p>一级市场孵化产业，企业通过IPO获得融资，二级市场承接原始股权，产业资本退出之后，再进入下一轮产业孵化。</p>
+
+      <p>所以，<strong>二级市场不仅仅是投资者交易股票的场所，也是整个产业ZB循环的资金出口。</strong></p>
+
+      <p>从理论推演看，如果二级市场持续陷入流动性收缩，新股发行、产业ZB退出通道都将承受压力，进而可能传导至一级市场科创企业的资金供给。当然，现实当中监管会通过各类政策工具，对冲、缓释这类负向反馈风险。</p>
+
+      <p>产业ZB无法退出，就没有足够的回笼资金继续投入一级市场。</p>
+
+      <p>如此循环几次，<strong>科技产业的融资链条就可能出现问题</strong>。</p>
+
+      <p>而对于一个正处在产业升级关键阶段的国家来说，这是需要尽力避免的。</p>
+
+      <p>但是，仅仅保障二级市场不发生流动性枯竭，还不够。</p>
+
+      <p>还需要解决一个问题：</p>
+
+      <p>谁来承接产业ZB退出的筹码？</p>
+
+      <p>从产业资本循环效率的角度推演，如果没有增量资金进入，那么国家队、险资、产业ZB以及其他市场参与者，就可能在同一资产池内博弈。</p>
+
+      <p>即使市场短期能够获得流动性支持，只要各类资金都存在盈利和退出的需求，<strong>存量资金博弈</strong>就很难从根本上得到缓解。</p>
+
+      <p>长期反复的存量博弈，又可能降低外资和其他投资者的参与意愿，使市场更加缺乏增量资金。</p>
+
+      <p>从本文的推演角度看，这就可能形成一个需要警惕的<strong>负向循环</strong>。</p>
+
+      <p>因此，理想状态下，我们不仅需要保障二级市场的流动性，还需要通过<strong>长期资金入市、改善市场投资环境、提高人民币资产吸引力</strong>等方式，持续引入增量资金。</p>
+
+      <p>只有这样，产业ZB才能够相对平稳地退出，新的资金才能够承接筹码，回笼的资本才能够继续投入下一轮科技创新。</p>
+
+      <p>当然，顶层战略的合理性，并不意味着实际执行过程中所有资金的利益都是一致的。</p>
+
+      <p>如何协调产业资本的退出需求、ZC资金的目标以及其他投资者的收益需求，是这套机制在实际运行中必须面对的问题。</p>
+
+      <p><strong>保障资本市场的战略功能，也并不等于保障每一个投资者的收益。</strong></p>
+
+      <p>但从宏观层面来说，<strong>维护产业ZB循环、吸引增量资金，是我们持续推动科技发展的重要条件。</strong></p>
+
+      <h2 id="sec8"><span class="idx">结 语</span>最后的结语</h2>
+
+      <p class="ende">其实回过头来看，美国的石油美元2.0与我们当前的金融和产业布局，其实都指向同一个问题。</p>
+
+      <p>在旧的全球信用体系逐渐出现裂缝之后，<strong>如何为下一轮经济增长建立新的信用扩张基础？</strong></p>
+
+      <p>根据本文推演，美国存在这样一种潜在诉求：依托能源影响力、科技产业壁垒以及美元金融体系，吸引全球资本回流本土，为本国债务承接与AI产业发展筹措资本，这就是我们推演的石油美元2.0概念。</p>
+
+      <p>我们则通过商品贸易、能源结算、黄金储备相关的实践，在原有美元体系下建立自己的缓冲机制，并通过发展AI、维护产业资本循环和吸引增量资金，争取未来的信用派生能力。</p>
+
+      <p>双方都需要资金，也都需要足够庞大的产业来承接资金。</p>
+
+      <p>只不过，在下一轮信用派生尚未充分展开之前，<strong>双方首先面对的，是全球存量流动性的博弈分配。</strong></p>
+
+      <div class="endline">
+        当下是对存量资金的博弈，未来则是对增量信用创造能力的比拼。<br>
+        这或许才是理解当前中美金融与产业复杂关系的关键。
+      </div>
+
+      <footer>
+        <p>
+          原文：<a href="https://mp.weixin.qq.com/s/7NihTGBBcJdBYtkTr1GL6Q" target="_blank" rel="noopener">《石油美元2.0：美元潮汐、科技资本两者共振如何重塑流动性以及信用底座》</a><br>
+          公众号「不熬夜睡觉冠军」· 作者 散木 · 发布于 2026-12-07 07:16（浙江）
+        </p>
+        <p>
+          本页由 WorkBuddy 抓取原文排版而成，正文文字忠于原文，仅新增目录、框架图与词语对照说明。文中推演均为作者个人分析框架，不构成投资建议。
+        </p>
+      </footer>
+    </article>
+  </div>
+</div>
+
+<button id="top" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  var top = document.getElementById('top');
+  var tocLinks = [].slice.call(document.querySelectorAll('nav.toc a'));
+  var heads = [].slice.call(document.querySelectorAll('article h2'));
+
+  function onScroll(){
+    var se = document.scrollingElement || document.documentElement;
+    var sc = window.pageYOffset || se.scrollTop;
+    var total = se.scrollHeight - se.clientHeight;
+    bar.style.width = (total > 0 ? (sc / total * 100) : 0) + '%';
+    top.classList.toggle('show', sc > 600);
+
+    var cur = null;
+    for (var i = 0; i < heads.length; i++){
+      if (heads[i].getBoundingClientRect().top <= 120) cur = heads[i].id;
+    }
+    tocLinks.forEach(function(a){
+      a.classList.toggle('on', cur && a.getAttribute('href') === '#' + cur);
+    });
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  top.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // 移动端目录点击后自动收起
+  document.querySelectorAll('details.mtoc a').forEach(function(a){
+    a.addEventListener('click', function(){
+      var d = a.closest('details');
+      setTimeout(function(){ d.open = false; }, 260);
+    });
+  });
+
+  onScroll();
+})();
+</script>
+</body>
+</html>

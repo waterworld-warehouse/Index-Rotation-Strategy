@@ -286,6 +286,13 @@ async function main() {
   );
   fs.writeFileSync(path.join(OUT_DIR, ".nojekyll"), "");
 
+  // 文章子站：article/ 原样复制到 _site/article/，与服务根路径的看板共存
+  const artDir = path.join(ROOT, "article");
+  if (fs.existsSync(artDir)) {
+    fs.cpSync(artDir, path.join(OUT_DIR, "article"), { recursive: true });
+    console.log("已复制 article/ → _site/article/");
+  }
+
   const x = cyb.c.at(-1) / hl.c.at(-1);
   console.log(`创业板指 ${cyb.c.at(-1)}（${cyb.d.at(-1)}，新增 ${cybM.added} 天）← ${cybSrc}`);
   console.log(`红利低波 ${hl.c.at(-1)}（${hl.d.at(-1)}，新增 ${hlM.added} 天）← ${hlSrc}`);
