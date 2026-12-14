@@ -10,6 +10,8 @@ on:
     # 16:05 那次可能只拿到前一日，这一次补上；没新数据就自动跳过，不产生提交
     - cron: "5 10 * * 1-5"
   workflow_dispatch: {}   # 也可以在 Actions 页面手动点一下立即跑
+  push:                   # 手动改动（如新增文章子站）后自动发布
+    branches: [main]
 
 permissions:
   contents: write   # 提交 data.json
